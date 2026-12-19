@@ -1,0 +1,21 @@
+/* Shared links (hellohettie.com/r/{id} and /c/{username}): the LP9 page from the Hello Hettie launch pack. */
+body.share{background:#F8FBF6;min-height:100vh}
+.sh{max-width:560px;margin:0 auto}
+.sh-photo{position:relative;aspect-ratio:4/3;max-height:52vh;width:100%;overflow:hidden;background:linear-gradient(135deg,#3B2E24 0%,#6A503C 100%)}
+.sh-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}
+.sh-photo img.in{opacity:1}
+.sh-photo.cook{display:flex;align-items:center;justify-content:center;aspect-ratio:auto;height:220px;background:#E2F2E4}
+.sh-photo .ini{width:112px;height:112px;border-radius:50%;background:#3E8E4E;color:#fff;display:flex;align-items:center;justify-content:center;font:700 40px/1 Fraunces,Georgia,serif}
+.sh-body{padding:20px 20px 40px}
+.sh-body .wm{display:block;height:28px;width:auto;margin:0 0 10px}
+.sh-body h1{font-size:30px;margin:0 0 10px;letter-spacing:-.3px}
+.sh-body .meta{margin:0 0 10px;color:#66756A;font-size:16px}
+.sh-body .line{margin:0 0 18px;color:#4B5A4F;font-size:16px;line-height:1.5}
+.sh-btn{display:block;text-align:center;text-decoration:none;font-weight:600;font-size:17px;padding:15px 20px;border-radius:999px;margin-top:12px;border:2px solid #E2ECDD;background:#fff;color:#1F2A21}
+.sh-btn.primary{background:#3E8E4E;border-color:#3E8E4E;color:#fff}
+.sh-btn:hover{color:inherit;filter:brightness(.97)}.sh-btn.primary:hover{color:#fff}
+.sh-gone{padding:56px 24px;text-align:center}
+.sh-gone .wm{height:30px;width:auto;margin:0 auto 22px;display:block}
+.sh-gone h1{font-size:26px;margin:0 0 12px}
+.sh-bar{height:14px;border-radius:7px;background:#E2ECDD;margin:12px 0}
+@media (prefers-reduced-motion:reduce){.sh-photo img{transition:none}}
