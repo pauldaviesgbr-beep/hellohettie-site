@@ -3,8 +3,12 @@
 // which only answers for live recipes shared with everyone by cooks who aren't suspended, and only with the title,
 // cook, time, serves and a short-lived cover link. Never the ingredients or the method.
 (function () {
-  // Until launch, "Get it on the App Store" goes to the home page. Change this one line when the app is live.
-  var APP_STORE_URL = "https://hellohettie.com/";
+  // THE ONE SETTING for launch: until the app is on the App Store this is "", and the page says "Coming soon to
+  // iPhone" with a link to Hello Hettie's Instagram. Put the App Store link here at launch, e.g.
+  // "https://apps.apple.com/gb/app/hello-hettie/id0000000000", and the button becomes "Get it on the App Store".
+  // (The Smart App Banner is in r/index.html, c/index.html and 404.html, ready but commented out.)
+  var APP_STORE_URL = "";
+  var INSTAGRAM = "https://instagram.com/hellohettie";
   var PREVIEW = "https://otmvhhgjkpkbpuddvvaq.supabase.co/functions/v1/share-preview";
   var LINE = "Get the full recipe, weighed to the gram, in the Hello Hettie app.";
   var WORDMARK = "/assets/hellohettie-wordmark.png";
@@ -59,9 +63,60 @@
     b.appendChild(el("h1", null, title));
     if (meta) b.appendChild(el("p", "meta", meta));
     b.appendChild(el("p", "line", LINE));
-    b.appendChild(button("Open in Hello Hettie", "grubelly://open/share/?" + kind + "=" + encodeURIComponent(key), true));
-    b.appendChild(button("Get it on the App Store", APP_STORE_URL, false));
+    // On a computer there's no app to open: a QR code of this same link, for the iPhone's camera.
+    if (computer) b.appendChild(qrBox());
+    else b.appendChild(button("Open in Hello Hettie", "grubelly://open/share/?" + kind + "=" + encodeURIComponent(key), true));
+    if (APP_STORE_URL) b.appendChild(button("Get it on the App Store", APP_STORE_URL, false));
+    else {
+      b.appendChild(el("p", "sh-soon", "Coming soon to iPhone"));
+      var ig = el("a", "sh-ig", "Follow @hellohettie on Instagram");
+      ig.href = INSTAGRAM;
+      ig.rel = "noopener";
+      b.appendChild(ig);
+    }
     return b;
+  }
+
+  // A computer: not an iPhone, iPad or Android phone (iPads that say they're Macs have a touch screen).
+  var ua = navigator.userAgent || "";
+  var computer = !/iPhone|iPad|iPod|Android|Mobile/i.test(ua) && !(/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var link = "https://hellohettie.com/" + kind + "/" + encodeURIComponent(key);
+
+  // Drawn here, from /assets/qrcode.js (Kazuhiko Arase's MIT QR code generator): nothing is sent anywhere.
+  function qrBox() {
+    var box = el("div", "sh-qr");
+    var art = el("div", "sh-qr-art");
+    box.appendChild(art);
+    box.appendChild(el("p", null, "Scan with your iPhone to open"));
+    function draw() {
+      if (typeof qrcode !== "function") return;
+      var q = qrcode(0, "M");
+      q.addData(link);
+      q.make();
+      var n = q.getModuleCount(), pad = 2, size = n + pad * 2, NS = "http://www.w3.org/2000/svg";
+      var svg = document.createElementNS(NS, "svg");
+      svg.setAttribute("viewBox", "0 0 " + size + " " + size);
+      svg.setAttribute("role", "img");
+      svg.setAttribute("aria-label", "QR code for " + link);
+      svg.setAttribute("shape-rendering", "crispEdges");
+      var d = "";
+      for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (q.isDark(r, c)) d += "M" + (c + pad) + " " + (r + pad) + "h1v1h-1z";
+      var bg = document.createElementNS(NS, "rect");
+      bg.setAttribute("width", size); bg.setAttribute("height", size); bg.setAttribute("fill", "#fff");
+      var p = document.createElementNS(NS, "path");
+      p.setAttribute("d", d); p.setAttribute("fill", "#1F2A21");
+      svg.appendChild(bg); svg.appendChild(p);
+      art.textContent = "";
+      art.appendChild(svg);
+    }
+    if (typeof qrcode === "function") draw();
+    else {
+      var s = document.createElement("script");
+      s.src = "/assets/qrcode.js";
+      s.onload = draw;
+      document.head.appendChild(s);
+    }
+    return box;
   }
 
   // While it loads: a calm placeholder, the same shape as the page.

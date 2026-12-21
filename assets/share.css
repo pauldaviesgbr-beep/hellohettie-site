@@ -19,3 +19,11 @@ body.share{background:#F8FBF6;min-height:100vh}
 .sh-gone h1{font-size:26px;margin:0 0 12px}
 .sh-bar{height:14px;border-radius:7px;background:#E2ECDD;margin:12px 0}
 @media (prefers-reduced-motion:reduce){.sh-photo img{transition:none}}
+
+/* Fixes and Plan F (21 Dec 2026): before launch, and on computers. */
+.sh-soon{margin:14px 0 4px;text-align:center;font-weight:600;font-size:16px;color:#1F2A21;padding:13px 20px;border-radius:999px;border:2px dashed #E2ECDD;background:#fff}
+.sh-ig{display:block;text-align:center;margin:10px 0 0;color:#8E2A5B;font-weight:600;font-size:15px}
+.sh-qr{display:flex;align-items:center;gap:18px;margin-top:8px;padding:16px;border:1px solid #E2ECDD;border-radius:18px;background:#fff}
+.sh-qr-art{width:132px;height:132px;flex:none;background:#F8FBF6;border-radius:8px}
+.sh-qr-art svg{display:block;width:100%;height:100%}
+.sh-qr p{margin:0;font-weight:600;font-size:17px;color:#1F2A21;line-height:1.35}

@@ -3,13 +3,34 @@
     "apps": [],
     "details": [
       {
-        "appIDs": ["7RTA2FH8C7.com.grubelly.app"],
+        "appIDs": [
+          "7RTA2FH8C7.com.grubelly.app"
+        ],
         "appID": "7RTA2FH8C7.com.grubelly.app",
         "components": [
-          { "/": "/r/*", "comment": "A shared recipe: hellohettie.com/r/{share id}" },
-          { "/": "/c/*", "comment": "A shared cook: hellohettie.com/c/{username}" }
+          {
+            "/": "/r/*",
+            "comment": "A shared recipe: hellohettie.com/r/{share id}"
+          },
+          {
+            "/": "/c/*",
+            "comment": "A shared cook: hellohettie.com/c/{username}"
+          },
+          {
+            "/": "/review",
+            "comment": "The admin email's Open Review: the review queue in the app"
+          },
+          {
+            "/": "/review/",
+            "comment": "The same, with a slash"
+          }
         ],
-        "paths": ["/r/*", "/c/*"]
+        "paths": [
+          "/r/*",
+          "/c/*",
+          "/review",
+          "/review/"
+        ]
       }
     ]
   }
